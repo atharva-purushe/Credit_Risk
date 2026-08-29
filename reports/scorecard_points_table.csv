@@ -1,0 +1,66 @@
+Variable,Bin,Points
+RevolvingUtilizationOfUnsecuredLines,"(-inf, 0.13)",48.68814132661009
+RevolvingUtilizationOfUnsecuredLines,"[0.13, 0.30)",37.74172856820924
+RevolvingUtilizationOfUnsecuredLines,"[0.30, 0.49)",28.209552307487527
+RevolvingUtilizationOfUnsecuredLines,"[0.49, 0.70)",18.351248197505257
+RevolvingUtilizationOfUnsecuredLines,"[0.70, 0.94)",8.375096047181984
+RevolvingUtilizationOfUnsecuredLines,"[0.94, inf)",0.0
+RevolvingUtilizationOfUnsecuredLines,Special,25.19564670811149
+RevolvingUtilizationOfUnsecuredLines,Missing,25.19564670811149
+age,"(-inf, 36.50)",0.0
+age,"[36.50, 42.50)",2.1303925465423816
+age,"[42.50, 55.50)",4.2594003924956
+age,"[55.50, 63.50)",9.571009443838605
+age,"[63.50, 67.50)",14.507995374082498
+age,"[67.50, inf)",18.722544791825214
+age,Special,5.9774316987126
+age,Missing,5.9774316987126
+NumberOfTime30-59DaysPastDueNotWorse,"(-inf, 0.50)",36.75807664375024
+NumberOfTime30-59DaysPastDueNotWorse,"[0.50, 1.50)",15.205038121190267
+NumberOfTime30-59DaysPastDueNotWorse,"[1.50, inf)",0.0
+NumberOfTime30-59DaysPastDueNotWorse,Special,28.66959807152578
+NumberOfTime30-59DaysPastDueNotWorse,Missing,28.66959807152578
+DebtRatio,"(-inf, 0.42)",19.433805323473763
+DebtRatio,"[0.42, 0.51)",14.02668414682519
+DebtRatio,"[0.51, 0.70)",8.050800257570394
+DebtRatio,"[0.70, 1.96)",0.0
+DebtRatio,"[1.96, 985.25)",17.839563970211508
+DebtRatio,"[985.25, inf)",24.3334686922926
+DebtRatio,Special,16.250365554428036
+DebtRatio,Missing,16.250365554428036
+MonthlyIncome,"(-inf, 1541.50)",1.7595849571745816
+MonthlyIncome,"[1541.50, 3332.50)",0.0
+MonthlyIncome,"[3332.50, 4833.50)",1.1343464584990102
+MonthlyIncome,"[4833.50, 6666.50)",2.043254258326222
+MonthlyIncome,"[6666.50, 10268.00)",3.5236481785628158
+MonthlyIncome,"[10268.00, inf)",4.586413258785562
+MonthlyIncome,Special,2.2136915864437086
+MonthlyIncome,Missing,2.2136915864437086
+NumberOfOpenCreditLinesAndLoans,"(-inf, 2.50)",0.0
+NumberOfOpenCreditLinesAndLoans,"[2.50, 3.50)",0.7491457789316271
+NumberOfOpenCreditLinesAndLoans,"[3.50, 7.50)",1.0655593859340158
+NumberOfOpenCreditLinesAndLoans,"[7.50, 8.50)",1.3609895905654312
+NumberOfOpenCreditLinesAndLoans,"[8.50, 13.50)",1.088169909821481
+NumberOfOpenCreditLinesAndLoans,"[13.50, inf)",0.8876547729487712
+NumberOfOpenCreditLinesAndLoans,Special,0.9176537294144254
+NumberOfOpenCreditLinesAndLoans,Missing,0.9176537294144254
+NumberOfTimes90DaysLate,"(-inf, 0.50)",40.75240749311129
+NumberOfTimes90DaysLate,"[0.50, inf)",0.0
+NumberOfTimes90DaysLate,Special,34.80761262843593
+NumberOfTimes90DaysLate,Missing,34.80761262843593
+NumberRealEstateLoansOrLines,"(-inf, 0.50)",0.685242564710812
+NumberRealEstateLoansOrLines,"[0.50, 1.50)",8.963339220223325
+NumberRealEstateLoansOrLines,"[1.50, 2.50)",7.846600462883366
+NumberRealEstateLoansOrLines,"[2.50, inf)",0.0
+NumberRealEstateLoansOrLines,Special,4.623216387372537
+NumberRealEstateLoansOrLines,Missing,4.623216387372537
+NumberOfTime60-89DaysPastDueNotWorse,"(-inf, 0.50)",28.044530243038793
+NumberOfTime60-89DaysPastDueNotWorse,"[0.50, inf)",0.0
+NumberOfTime60-89DaysPastDueNotWorse,Special,24.60879547921038
+NumberOfTime60-89DaysPastDueNotWorse,Missing,24.60879547921038
+NumberOfDependents,"(-inf, 0.50)",3.5607312464878547
+NumberOfDependents,"[0.50, 1.50)",1.6882085093893124
+NumberOfDependents,"[1.50, 2.50)",0.9539205691392425
+NumberOfDependents,"[2.50, inf)",0.0
+NumberOfDependents,Special,2.519860140214476
+NumberOfDependents,Missing,2.519860140214476

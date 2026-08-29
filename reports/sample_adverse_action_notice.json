@@ -1,0 +1,46 @@
+{
+    "Applicant_ID": "SAMPLE-DECLINED-001",
+    "Credit_Score": 475.0,
+    "PD_Percentage": "80.25%",
+    "Score_Threshold": 560.0,
+    "Decision": "DECLINED",
+    "Adverse_Action_Required": true,
+    "Primary_Denial_Reasons": [
+        {
+            "variable": "RevolvingUtilizationOfUnsecuredLines",
+            "value": 0.9999999,
+            "assigned_points": 0.0,
+            "max_possible_points": 48.7,
+            "point_deduction": 48.7,
+            "reason_code": "High Proportion of Balances to Credit Limits",
+            "description": "Revolving credit line balance utilization is elevated relative to limits."
+        },
+        {
+            "variable": "NumberOfTimes90DaysLate",
+            "value": 98.0,
+            "assigned_points": 0.0,
+            "max_possible_points": 40.8,
+            "point_deduction": 40.8,
+            "reason_code": "Severe Historical Delinquency (90+ Days)",
+            "description": "Records of accounts reaching 90 days or more delinquent."
+        },
+        {
+            "variable": "NumberOfTime30-59DaysPastDueNotWorse",
+            "value": 98.0,
+            "assigned_points": 0.0,
+            "max_possible_points": 36.8,
+            "point_deduction": 36.8,
+            "reason_code": "Recent Delinquency (30-59 Days)",
+            "description": "Number of times payments were 30-59 days past due."
+        },
+        {
+            "variable": "NumberOfTime60-89DaysPastDueNotWorse",
+            "value": 98.0,
+            "assigned_points": 0.0,
+            "max_possible_points": 28.0,
+            "point_deduction": 28.0,
+            "reason_code": "Moderate Historical Delinquency (60-89 Days)",
+            "description": "Number of times payments were 60-89 days past due."
+        }
+    ]
+}

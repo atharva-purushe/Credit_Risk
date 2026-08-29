@@ -1,0 +1,15 @@
+{
+    "ROC_AUC": 0.858500872305751,
+    "Gini_Index": 0.717001744611502,
+    "KS_Statistic_Pct": 56.3289222915207,
+    "KS_P_Value": 0.0,
+    "KS_Assessment": "Exceptional (> 50%)",
+    "Brier_Score": 0.05039013489428212,
+    "Mean_PD": 0.06632520815346409,
+    "Actual_Default_Rate": 0.06683333333333333,
+    "Mean_Score": 611.127762928828,
+    "Median_Score": 621.0578838177618,
+    "Std_Score": 34.24448675046644,
+    "Min_Score": 454.71569384262585,
+    "Max_Score": 658.2894019448717
+}
