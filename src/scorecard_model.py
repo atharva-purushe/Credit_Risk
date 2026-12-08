@@ -21,7 +21,7 @@ def build_scorecard_model(
     Constructs an institutional credit scorecard:
     - BinningProcess: optimal monotonic binning and WoE transformation.
     - LogisticRegression: clean linear model on WoE values.
-    - Scorecard scaling: Maps log-odds to FICO-like standard scale [300 - 850].
+    - Scorecard scaling: Maps log-odds to a points scale (600 points at 19:1 odds).
     """
     binning_process = BinningProcess(
         variable_names=variable_names,

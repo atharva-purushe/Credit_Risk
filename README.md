@@ -1,13 +1,13 @@
-# Institutional Credit Risk Scorecard & Basel Capital Engine
+# Credit Risk Scorecard & Basel Capital Engine
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Streamlit](https://img.shields.io/badge/App-Streamlit-FF4B4B.svg)](https://streamlit.io/)
 [![Framework](https://img.shields.io/badge/Basel_II%2FIII-Capital_Framework-purple.svg)](https://www.bis.org/bcbs/)
 
-An end-to-end, production-grade **Credit Risk Scorecard, Basel II/III Expected Credit Loss (ECL), and Underwriting Decision Engine**. 
+An end-to-end **credit risk scorecard, expected credit loss and underwriting decision** project on a public retail credit dataset (150,000 records). 
 
-Built according to international banking risk management standards (BCBS Basel Committee, US FCRA/ECOA regulatory compliance), this system provides leak-free data engineering, monotonic Weight of Evidence (WoE) binning, Points-to-Double-the-Odds (PDO) scorecard scaling, cutoff profit optimization, automated Adverse Action notice generation, and real-time interactive underwriting.
+It covers a stratified train/test split, monotonic Weight of Evidence (WoE) binning, Points-to-Double-the-Odds (PDO) scaling, cutoff selection on a validation split, illustrative adverse action notices and a Streamlit app. It is a learning project and has not been reviewed for regulatory compliance.
 
 ---
 
@@ -19,9 +19,9 @@ Built according to international banking risk management standards (BCBS Basel C
 | **Gini Coefficient ($2 \times AUC - 1$)** | **0.7170** | $> 0.60$ | **Top Tier Separation** |
 | **Kolmogorov-Smirnov (KS) Stat** | **56.33%** | $> 40.0\%$ (Industry Standard) | **Exceptional Class Separation** |
 | **Brier Calibration Score** | **0.0504** | $\to 0.0$ | **Well-Calibrated Default Probs** |
-| **Population Stability Index (PSI)** | **0.0004** | $< 0.10$ | **Rock Solid Baseline Stability** |
-| **Optimal Cutoff Score** | **560 pts** | FICO Scale [455 - 658] | **91.6% Approval @ 3.69% Bad Rate** |
-| **Max Portfolio Net Profit** | **$27.20M** | Simulated on 30k test loans | **+$2.4M vs naive 600 cutoff** |
+| **Train/test PSI** | **0.0004** | $< 0.10$ | Confirms the random split is balanced; not a test of drift over time |
+| **Cutoff (chosen on validation)** | **560 pts** | Observed scores 455 - 658 | **91.6% test approval @ 3.69% bad rate** |
+| **Simulated test net profit** | **$27.20M** | 30,000 test loans | **+$2.6M vs approving all** |
 
 ---
 
@@ -51,7 +51,7 @@ Built according to international banking risk management standards (BCBS Basel C
                ┌────────────────────────────┼───────────────────────────┐
                ▼                            ▼                           ▼
     [ Basel II/III Capital ]      [ Adverse Action Engine ]   [ Cut-off Optimization ]
-    - $EL = PD \times LGD \times EAD$  - FCRA / ECOA compliance   - Net Interest Margin vs Loss
+    - $EL = PD \times LGD \times EAD$  - Modelled on ECOA/FCRA    - Net Interest Margin vs Loss
     - RWA & Tier 1 Capital        - Top 4 denial factors      - Profit-maximizing score
 ```
 
@@ -73,7 +73,7 @@ $$\text{Expected Loss (ECL)} = PD \times LGD \times EAD$$
 $$\text{EAD} = \text{Drawn Balance} + (\text{Undrawn Limit} \times CCF)$$
 $$\text{Regulatory Capital Requirement (10.5\%)} = \text{EAD} \times 75\% \text{ (Standardized RWA)} \times 10.5\%$$
 
-### 4. Regulatory Adverse Action Notice Generation (FCRA / ECOA)
+### 4. Illustrative Adverse Action Notices
 Under US Equal Credit Opportunity Act (ECOA) & Fair Credit Reporting Act (FCRA), lenders must deliver the principal reasons for credit rejection. The automated engine decomposes individual applicant points against the maximum achievable score per attribute to identify the top 4 denial reasons.
 
 ---
@@ -98,7 +98,7 @@ pip install -r requirements.txt
 ```
 
 ### 2. Run the Full Model Pipeline
-Executes leak-free data splitting, WoE binning, scorecard fitting, Basel ECL calculation, cutoff optimization, and generates all artifact reports:
+Executes train/test splitting, WoE binning, scorecard fitting, Basel ECL calculation, cutoff optimization, and generates all artifact reports:
 ```bash
 python run_pipeline.py
 ```
@@ -134,10 +134,15 @@ Credit_Risk/
 ├── app.py                                # Streamlit interactive credit engine
 ├── run_pipeline.py                       # Single-command orchestrator
 ├── requirements.txt                      # Pinned Python dependencies
-└── README.md                             # Institutional documentation
+└── README.md                             # Project documentation
 ```
 
 ---
+
+## Limitations
+- Profit figures assume a $10,000 loan, 12% yield and 45% loss given default for every account.
+- The model uses age as a feature, so the reason codes can cite it. A real US lender would need a fair-lending review.
+- No out-of-time validation: the data has no application dates.
 
 ## 📜 License
 This project is licensed under the MIT License.

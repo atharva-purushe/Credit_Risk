@@ -1,7 +1,7 @@
 import pandas as pd
 import numpy as np
 
-# Standard human-readable reason mapping for ECOA / FCRA adverse action notices
+# Standard human-readable reason mapping for adverse action notices modelled on US ECOA / FCRA
 FEATURE_REASON_MAP = {
     "RevolvingUtilizationOfUnsecuredLines": {
         "title": "High Proportion of Balances to Credit Limits",
@@ -53,7 +53,7 @@ def generate_adverse_action_notice(
     top_n=4
 ):
     """
-    Generates a legally compliant FCRA / ECOA Adverse Action Notice.
+    Generates an illustrative adverse action notice. Not reviewed for legal compliance.
     Identifies the top N risk factors that caused point deductions on the scorecard.
     """
     if isinstance(applicant_data, pd.Series):

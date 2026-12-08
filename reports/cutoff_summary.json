@@ -1,0 +1,12 @@
+{
+    "cutoff_chosen_on_validation": 560,
+    "test_approval_rate": 0.9162333333333333,
+    "test_bad_rate_pct": 3.689016626041401,
+    "test_net_profit": 27204600.0,
+    "uplift_vs_approve_all": 2633100.0,
+    "assumptions": {
+        "loan_amount": 10000,
+        "interest_rate": 0.12,
+        "lgd": 0.45
+    }
+}

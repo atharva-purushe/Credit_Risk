@@ -5,6 +5,7 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
+from sklearn.model_selection import train_test_split
 
 from src.preprocess_woe import load_and_split_data, compute_iv_summary
 from src.scorecard_model import build_scorecard_model, evaluate_credit_model
@@ -85,21 +86,35 @@ def run_pipeline():
     print(f"Basel III Capital (10.5%) : ${total_reg_cap:,.2f}")
     
     # 6. Cut-off Profit Optimization
-    print("\n[Step 5/6] Simulating Score Cut-off Financial Optimization...")
-    opt_df, optimal_row = optimize_cutoff(
-        y_true=y_test.values,
-        y_prob=test_pd,
-        scores=test_scores,
-        loan_amount=10000,
-        interest_rate=0.12,
-        lgd=0.45
+    print("\n[Step 5/6] Choosing cutoff on a validation split, then evaluating on test...")
+    X_fit, X_val, y_fit, y_val = train_test_split(
+        X_train, y_train, test_size=0.25, random_state=42, stratify=y_train
     )
+    _, selector = build_scorecard_model(variable_names=feature_names)
+    selector.fit(X_fit, y_fit)
+    money = dict(loan_amount=10000, interest_rate=0.12, lgd=0.45)
+    _, chosen = optimize_cutoff(
+        y_true=y_val.values, y_prob=selector.predict_proba(X_val)[:, 1],
+        scores=selector.score(X_val), **money
+    )
+    cutoff = chosen["Score_Cutoff"]
+
+    opt_df, _ = optimize_cutoff(y_true=y_test.values, y_prob=test_pd, scores=test_scores, **money)
     opt_df.to_csv("reports/cutoff_profit_optimization.csv", index=False)
-    print(f"Optimal Score Cut-off     : {optimal_row['Score_Cutoff']:.0f}")
-    print(f"Optimal Approval Rate     : {optimal_row['Approval_Rate']:.2%}")
-    print(f"Approved Defaults (Bad %) : {optimal_row['Bad_Rate_Pct']:.2f}%")
-    print(f"Max Portfolio Net Profit  : ${optimal_row['Net_Profit']:,.2f}")
-    
+    optimal_row = opt_df.loc[opt_df["Score_Cutoff"] == cutoff].iloc[0]
+    approve_all = opt_df.iloc[0]["Net_Profit"]
+    summary = {
+        "cutoff_chosen_on_validation": int(cutoff),
+        "test_approval_rate": float(optimal_row["Approval_Rate"]),
+        "test_bad_rate_pct": float(optimal_row["Bad_Rate_Pct"]),
+        "test_net_profit": float(optimal_row["Net_Profit"]),
+        "uplift_vs_approve_all": float(optimal_row["Net_Profit"] - approve_all),
+        "assumptions": money,
+    }
+    with open("reports/cutoff_summary.json", "w") as f:
+        json.dump(summary, f, indent=4)
+    print(json.dumps(summary, indent=4))
+
     # 7. Population Stability Index (PSI) Validation (Train vs Test Baseline)
     print("\n[Step 6/6] Computing Population Stability Index (PSI) & Generating Charts...")
     train_scores = scorecard.score(X_train)
@@ -113,7 +128,7 @@ def run_pipeline():
     plt.figure(figsize=(10, 5))
     sns.histplot(x=test_scores[y_test == 0], color="forestgreen", label="Non-Default (Good)", stat="density", bins=40, alpha=0.6)
     sns.histplot(x=test_scores[y_test == 1], color="crimson", label="Default (Bad)", stat="density", bins=40, alpha=0.6)
-    plt.axvline(optimal_row["Score_Cutoff"], color="black", linestyle="--", linewidth=2, label=f"Optimal Cutoff ({optimal_row['Score_Cutoff']:.0f})")
+    plt.axvline(optimal_row["Score_Cutoff"], color="black", linestyle="--", linewidth=2, label=f"Selected Cutoff ({optimal_row['Score_Cutoff']:.0f})")
     plt.title("Credit Score Distribution by Default Status (FICO-style Scale)", fontsize=13, fontweight="bold")
     plt.xlabel("Credit Score (PDO=20, Target=600)")
     plt.ylabel("Density")
@@ -125,7 +140,7 @@ def run_pipeline():
     # Figure 2: Cut-off Profit Optimization Curve
     plt.figure(figsize=(10, 5))
     plt.plot(opt_df["Score_Cutoff"], opt_df["Net_Profit"] / 1e6, color="royalblue", linewidth=2.5, label="Net Portfolio Profit ($M)")
-    plt.axvline(optimal_row["Score_Cutoff"], color="crimson", linestyle="--", label=f"Max Profit Cutoff @ {optimal_row['Score_Cutoff']:.0f}")
+    plt.axvline(optimal_row["Score_Cutoff"], color="crimson", linestyle="--", label=f"Cutoff chosen on validation @ {optimal_row['Score_Cutoff']:.0f}")
     plt.title("Credit Policy Threshold vs Net Portfolio Profit", fontsize=13, fontweight="bold")
     plt.xlabel("Credit Score Cut-off Threshold")
     plt.ylabel("Net Profit ($ Millions)")

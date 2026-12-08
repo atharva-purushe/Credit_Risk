@@ -9,7 +9,7 @@ from src.adverse_action import generate_adverse_action_notice
 from src.risk_analytics import calculate_ecl, compute_psi
 
 st.set_page_config(
-    page_title="Institutional Credit Risk Scorecard & Capital Engine",
+    page_title="Credit Risk Scorecard & Capital Estimates",
     page_icon="💳",
     layout="wide"
 )
@@ -61,8 +61,8 @@ st.sidebar.markdown(f"**Target Score:** `600 (PDO=20)`")
 # PAGE 1: REAL-TIME UNDERWRITING & ADVERSE ACTION
 # -------------------------------------------------------------
 if page.startswith("1."):
-    st.markdown("<div class='main-header'>Real-Time Retail Loan Underwriting & Compliance</div>", unsafe_allow_html=True)
-    st.markdown("<div class='sub-header'>FICO-style Scorecard Decision Engine with Automated FCRA / ECOA Adverse Action Notice</div>", unsafe_allow_html=True)
+    st.markdown("<div class='main-header'>Real-Time Retail Loan Underwriting</div>", unsafe_allow_html=True)
+    st.markdown("<div class='sub-header'>FICO-style Scorecard Decision Engine with Illustrative Adverse Action Notice</div>", unsafe_allow_html=True)
     
     col1, col2 = st.columns([1, 1.2])
     
@@ -126,7 +126,7 @@ if page.startswith("1."):
         
         if decision == "DECLINED":
             st.error("⚠️ **Application Declined under Current Credit Policy**")
-            st.markdown("### FCRA / ECOA Adverse Action Notice")
+            st.markdown("### Illustrative Adverse Action Notice")
             st.markdown(f"**Principal Reasons for Credit Denial (Cutoff: {cutoff_threshold}):**")
             for idx, reason in enumerate(notice["Primary_Denial_Reasons"], 1):
                 st.markdown(f"**{idx}. {reason['reason_code']}**  \n*{reason['description']}* (Points lost: -{reason['point_deduction']})")
